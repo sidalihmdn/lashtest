@@ -57,11 +57,9 @@ def authenticated(auth: Any):
 def tag(*tags: str):
     """Apply tags to a test function or class."""
     def decorator(target):
-        def wrapper(*args, **kwargs):
-            for tag in tags:
-                pytest.mark.__getattr__(tag)(target)
-            return target(*args, **kwargs)
-        return wrapper
+        for name in tags:
+            target = getattr(pytest.mark, name)(target)
+        return target
     return decorator
 
 
